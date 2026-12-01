@@ -19,7 +19,7 @@ bounty asks a guest to blurt out mid-meal.
 Before writing, the program checks the line against the competition
 gate — UTF-8 text of 1 to 180 characters, not only whitespace, all on
 one line, with no control characters that could break the judge's
-single-line read — and exits without writing anything if the gate
+single-line read, and no leading or trailing whitespace — and exits without writing anything if the gate
 fails. After writing it reads the file back and checks the gate again
 on the text actually on disk.
 """
@@ -41,6 +41,8 @@ def gate_problems(text):
     problems = []
     if not text.strip():
         problems.append("entry is blank or only whitespace")
+    if text != text.strip():
+        problems.append("entry must not start or end with whitespace")
     if not GATE_MIN <= len(text) <= GATE_MAX:
         problems.append(
             "entry is %d characters, gate needs %d-%d"
